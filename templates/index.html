@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h2>Choose a environment to test</h2>
+  <p>Compare Centralized and Distributed hospital DB flows with timing and images.</p>
+  <div class="actions">
+    <a class="btn primary" href="{{ url_for('system', mode='centralized') }}">Run Centralized</a>
+    <a class="btn outline" href="{{ url_for('system', mode='distributed') }}">Run Distributed</a>
+    <a class="btn ghost" href="#" id="open-compare">View Performance</a>
+  </div>
+</section>
+<section class="info-cards">
+  <div class="card">
+    <h3>Centralized</h3>
+    <p>One database: all tables in <code>HospitalDB</code>. Joins are simple; single connection.</p>
+  </div>
+  <div class="card">
+    <h3>Distributed</h3>
+    <p>Three DBs: <code>HospitalDB1</code>, <code>HospitalDB2</code>, <code>HospitalDB3</code>. Separate services.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('open-compare').addEventListener('click', function(e){
+  e.preventDefault();
+  window.location = '/system/centralized'; // user can open compare via header links or navigate after tests
+});
+</script>
+{% endblock %}
